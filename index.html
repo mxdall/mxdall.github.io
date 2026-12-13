@@ -363,9 +363,30 @@
     }
     function kick() { if (!raf) raf = requestAnimationFrame(frame); }
 
+    // when nobody is touching it, the light drifts on its own
+    var idle = false, idleRaf = null, phase = Math.random() * 6.28, idleTimer = null;
+    function idleLoop() {
+      if (!idle) { idleRaf = null; return; }
+      phase += 0.0026;
+      tx = innerWidth * 0.5 + Math.cos(phase) * innerWidth * 0.3;
+      ty = innerHeight * 0.42 + Math.sin(phase * 1.31) * innerHeight * 0.24;
+      kick();
+      idleRaf = requestAnimationFrame(idleLoop);
+    }
+    function startIdle() {
+      if (idle) return;
+      idle = true;
+      if (!idleRaf) idleRaf = requestAnimationFrame(idleLoop);
+    }
+    function touched() {
+      idle = false;
+      clearTimeout(idleTimer);
+      idleTimer = setTimeout(startIdle, 4200);
+    }
     addEventListener("pointermove", function (e) {
-      tx = e.clientX; ty = e.clientY; kick();
+      tx = e.clientX; ty = e.clientY; kick(); touched();
     }, { passive: true });
+    startIdle();
 
     // ---- name letters lean away from the finger ----
     var nameLink = document.querySelector("h1 a");
