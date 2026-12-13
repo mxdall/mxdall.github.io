@@ -1,36 +1,53 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Omaar Ahmed</title>
-<meta name="description" content="Omaar Ahmed. Things I built, and how to reach me.">
-<meta name="theme-color" content="#0a0a0b">
-<meta name="color-scheme" content="dark">
+<meta name="description" content="Omaar Ahmed. TikTok, Instagram, LurkD, Device X, contact.">
+<meta name="theme-color" content="#08080a">
+<meta name="color-scheme" content="dark light">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Omaar Ahmed">
-<meta property="og:description" content="Omaar Ahmed. Things I built, and how to reach me.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%230a0a0b'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' fill='%23edeae4' text-anchor='middle'%3Eh%3C/text%3E%3C/svg%3E">
+<meta property="og:description" content="Omaar Ahmed. TikTok, Instagram, LurkD, Device X, contact.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%2308080a'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' fill='%23edeae4' text-anchor='middle'%3Eh%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#0a0a0b;
-    --ink:#edeae4;
-    --muted:#8f8c86;
-    --faint:#6c6964;
-    --line:rgba(237,234,228,.10);
-    --line-strong:rgba(237,234,228,.22);
+    --bg:#08080a;
+    --ink:#efece5;
+    --muted:#8e8b85;
+    --faint:#6a6762;
+    --line:rgba(239,236,229,.11);
+    --line-strong:rgba(239,236,229,.26);
+    --aura:rgba(255,206,150,.16);
+    --aura-2:rgba(150,190,255,.07);
+    --glow:rgba(239,236,229,.06);
     --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
     --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     --ease:cubic-bezier(.16,1,.3,1);
     --pad:clamp(22px,5.6vw,44px);
+    --bg-soft:#0b0b0e;
+  }
+  html[data-theme="light"]{
+    --bg:#f2eee6;
+    --ink:#15140f;
+    --muted:#5f5b52;
+    --faint:#8b857a;
+    --line:rgba(21,20,15,.13);
+    --line-strong:rgba(21,20,15,.3);
+    --aura:rgba(255,170,90,.22);
+    --aura-2:rgba(120,160,255,.10);
+    --glow:rgba(255,255,255,.5);
+    --bg-soft:#eae5da;
   }
   *,*::before,*::after{box-sizing:border-box}
   html{-webkit-text-size-adjust:100%}
   body{
     margin:0;
+    min-height:100svh;
     background:var(--bg);
     color:var(--ink);
     font-family:var(--sans);
@@ -40,26 +57,39 @@
     -webkit-font-smoothing:antialiased;
     text-rendering:optimizeLegibility;
     overflow-x:hidden;
+    transition:background .6s var(--ease),color .6s var(--ease);
+    -webkit-tap-highlight-color:transparent;
   }
-  /* fixed film grain */
-  body::before{
-    content:"";
+  /* the light that follows you */
+  .aura{
     position:fixed;
-    inset:-50%;
+    top:0;left:0;
+    width:150vmax;height:150vmax;
+    margin:-75vmax 0 0 -75vmax;
+    pointer-events:none;
+    z-index:0;
+    opacity:.9;
+    background:
+      radial-gradient(closest-side,var(--aura),transparent 62%),
+      radial-gradient(closest-side,var(--aura-2),transparent 70%);
+    background-position:0 0,38% 42%;
+    background-size:72% 72%,58% 58%;
+    background-repeat:no-repeat;
+    transform:translate3d(50vw,42vh,0);
+    will-change:transform;
+    transition:opacity .8s var(--ease);
+  }
+  /* film grain */
+  .grain{
+    position:fixed;
+    inset:-40%;
     z-index:2;
     pointer-events:none;
-    opacity:.035;
+    opacity:.04;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E");
+    mix-blend-mode:overlay;
   }
-  body::after{
-    content:"";
-    position:fixed;
-    inset:0 0 auto 0;
-    height:70vh;
-    z-index:0;
-    pointer-events:none;
-    background:radial-gradient(85% 100% at 50% 0%,rgba(237,234,228,.05),transparent 72%);
-  }
+  html[data-theme="light"] .grain{opacity:.05;mix-blend-mode:multiply}
   .wrap{
     position:relative;
     z-index:1;
@@ -78,22 +108,51 @@
     gap:16px;
     padding:calc(26px + env(safe-area-inset-top)) 0 0;
   }
-  .mark{margin:0;font-size:12.5px;font-weight:500;letter-spacing:.04em}
-  .mark a{color:inherit}
-  .alias{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--faint)}
-
-  /* opening */
-  .space{height:clamp(84px,24vh,230px)}
-
-  /* links */
-  section{margin:0 0 clamp(52px,8.5vh,84px)}
-  .label{
+  h1{margin:0;font-size:12.5px;font-weight:500;letter-spacing:.04em;line-height:1.4}
+  h1 a{display:inline-block;touch-action:manipulation}
+  .l{display:inline-block;transform:translate3d(var(--dx,0px),var(--dy,0px),0);transition:transform .5s var(--ease)}
+  .l.sp{transition:transform .55s cubic-bezier(.22,1.6,.36,1)}
+  .alias{
+    appearance:none;
+    border:0;
+    background:none;
+    padding:6px 0;
+    font:inherit;
     font-size:10.5px;
     letter-spacing:.22em;
     text-transform:uppercase;
     color:var(--faint);
-    padding-bottom:16px;
+    cursor:pointer;
+    touch-action:manipulation;
+    transition:color .4s var(--ease);
   }
+  .alias:hover{color:var(--muted)}
+
+  /* space */
+  .space{height:clamp(76px,22vh,210px)}
+
+  /* rows */
+  section{margin:0 0 clamp(46px,8vh,78px)}
+  .label{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    font-size:10.5px;
+    letter-spacing:.22em;
+    text-transform:uppercase;
+    color:var(--faint);
+    padding-bottom:14px;
+  }
+  .label::after{
+    content:"";
+    flex:1;
+    height:1px;
+    background:linear-gradient(90deg,var(--line),transparent);
+    transform:scaleX(var(--grow,0));
+    transform-origin:left;
+    transition:transform 1.2s var(--ease);
+  }
+  .in .label::after{--grow:1}
   .rows{margin:0;padding:0;list-style:none}
   .row{
     position:relative;
@@ -101,20 +160,24 @@
     grid-template-columns:1fr auto;
     align-items:center;
     gap:18px;
-    padding:clamp(19px,2.6vh,25px) 0;
+    padding:clamp(18px,2.5vh,24px) 0;
     border-bottom:1px solid var(--line);
-    transition:border-color .45s var(--ease);
+    transform:translate3d(var(--tx,0px),var(--ty,0px),0);
+    transition:transform .35s var(--ease),border-color .45s var(--ease);
+    touch-action:manipulation;
   }
-  .row::after{
+  .row:active{transform:translate3d(var(--tx,0px),var(--ty,0px),0) scale(.994)}
+  .row::before{
     content:"";
     position:absolute;
-    inset:0 calc(var(--pad) * -0.55);
-    border-radius:3px;
-    background:transparent;
-    transition:background .45s var(--ease);
+    inset:-1px calc(var(--pad) * -0.55);
+    border-radius:6px;
+    background:radial-gradient(120px 60px at var(--mx,50%) 50%,var(--glow),transparent 70%);
+    opacity:0;
+    transition:opacity .4s var(--ease);
     pointer-events:none;
   }
-  .row:hover::after,.row:focus-visible::after{background:rgba(237,234,228,.03)}
+  .row:hover::before,.row:focus-visible::before{opacity:1}
   .row:hover{border-color:var(--line-strong)}
   .name{
     display:block;
@@ -132,16 +195,15 @@
     color:var(--muted);
     transition:color .45s var(--ease);
   }
-  .row:hover .sub{color:#b5b1aa}
+  .row:hover .sub{color:var(--ink);opacity:.75}
   .arrow{
     width:14px;height:14px;flex:none;color:var(--faint);
-    transition:transform .45s var(--ease),color .45s var(--ease);
+    transform:translate3d(var(--ax,0px),var(--ay,0px),0);
+    transition:transform .35s var(--ease),color .45s var(--ease);
   }
-  .row:hover .arrow{transform:translate(4px,-4px);color:var(--ink)}
+  .row:hover .arrow{color:var(--ink)}
 
-  footer{
-    padding:clamp(56px,9vh,96px) 0 calc(38px + env(safe-area-inset-bottom));
-  }
+  footer{padding:clamp(44px,7vh,76px) 0 calc(38px + env(safe-area-inset-bottom))}
   .foot{
     padding-top:18px;
     border-top:1px solid var(--line);
@@ -153,28 +215,58 @@
   /* motion */
   .reveal{
     opacity:0;
-    transform:translateY(12px);
+    transform:translateY(14px);
     transition:opacity 1s var(--ease),transform 1s var(--ease);
-    transition-delay:calc(var(--i,0) * 80ms);
+    transition-delay:calc(var(--i,0) * 90ms);
   }
   .reveal.in{opacity:1;transform:none}
   @media (prefers-reduced-motion:reduce){
     .reveal{opacity:1;transform:none;transition:none}
+    .row,.arrow,.l{transition:none}
+    .aura{display:none}
+    .label::after{transform:scaleX(1);transition:none}
   }
 </style>
 </head>
 <body>
+<div class="aura" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
 <div class="wrap">
 
   <header class="reveal" style="--i:0">
-    <h1 class="mark"><a href="/" data-name>Omaar Ahmed</a></h1>
-    <span class="alias" data-alias>hxthamm</span>
+    <h1><a href="/" data-name aria-label="Omaar Ahmed">Omaar Ahmed</a></h1>
+    <button class="alias" type="button" data-alias aria-label="Switch the light">hxthamm</button>
   </header>
 
   <main>
     <div class="space" aria-hidden="true"></div>
 
-    <section class="reveal" style="--i:1" aria-labelledby="built-label">
+    <section class="reveal" style="--i:1" aria-labelledby="social-label">
+      <div class="label" id="social-label">Social</div>
+      <ul class="rows">
+        <li>
+          <a class="row" href="https://www.tiktok.com/@omaar.hxtham__" target="_blank" rel="noopener">
+            <span>
+              <span class="name">TikTok</span>
+              <span class="sub">@omaar.hxtham__</span>
+            </span>
+            <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12L12 4M12 4H5.5M12 4v6.5" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </li>
+        <li>
+          <a class="row" href="https://www.instagram.com/omaar.hxtham__/" target="_blank" rel="noopener">
+            <span>
+              <span class="name">Instagram</span>
+              <span class="sub">@omaar.hxtham__</span>
+            </span>
+            <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12L12 4M12 4H5.5M12 4v6.5" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <section class="reveal" style="--i:2" aria-labelledby="built-label">
       <div class="label" id="built-label">Built</div>
       <ul class="rows">
         <li>
@@ -198,14 +290,14 @@
       </ul>
     </section>
 
-    <section class="reveal" style="--i:2" aria-labelledby="contact-label">
+    <section class="reveal" style="--i:3" aria-labelledby="contact-label">
       <div class="label" id="contact-label">Contact</div>
       <ul class="rows">
         <li>
-          <a class="row" href="mailto:hxthamm.edits@gmail.com">
+          <a class="row" href="mailto:omaarxahmed@gmail.com">
             <span>
               <span class="name">Email</span>
-              <span class="sub">hxthamm.edits@gmail.com</span>
+              <span class="sub">omaarxahmed@gmail.com</span>
             </span>
             <svg class="arrow" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12L12 4M12 4H5.5M12 4v6.5" stroke="currentColor" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
@@ -223,7 +315,7 @@
     </section>
   </main>
 
-  <footer class="reveal" style="--i:3">
+  <footer class="reveal" style="--i:4">
     <div class="foot">&copy; <span id="year">2026</span> <span data-name>Omaar Ahmed</span> &middot; <span data-alias>hxthamm</span></div>
   </footer>
 
@@ -239,16 +331,142 @@
   document.title = NAME;
   document.getElementById("year").textContent = new Date().getFullYear();
 
+  var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // Reveal on scroll.
   var els = document.querySelectorAll(".reveal");
-  if (!("IntersectionObserver" in window) || matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if (!("IntersectionObserver" in window) || reduce) {
     els.forEach(function (el) { el.classList.add("in"); });
   } else {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
       });
-    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.1 });
+    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.08 });
     els.forEach(function (el) { io.observe(el); });
+  }
+
+  if (!reduce) {
+    // ---- the light that follows you ----
+    var aura = document.querySelector(".aura");
+    var tx = innerWidth / 2, ty = innerHeight * 0.42;
+    var cx = tx, cy = ty;
+    var raf = null;
+
+    function frame() {
+      cx += (tx - cx) * 0.085;
+      cy += (ty - cy) * 0.085;
+      aura.style.transform = "translate3d(" + cx.toFixed(1) + "px," + cy.toFixed(1) + "px,0)";
+      if (Math.abs(tx - cx) > 0.4 || Math.abs(ty - cy) > 0.4) {
+        raf = requestAnimationFrame(frame);
+      } else { raf = null; }
+    }
+    function kick() { if (!raf) raf = requestAnimationFrame(frame); }
+
+    addEventListener("pointermove", function (e) {
+      tx = e.clientX; ty = e.clientY; kick();
+    }, { passive: true });
+
+    // ---- name letters lean away from the finger ----
+    var nameLink = document.querySelector("h1 a");
+    var letters = [];
+    function splitName() {
+      var text = nameLink.textContent.trim();
+      nameLink.textContent = "";
+      text.split("").forEach(function (ch) {
+        var s = document.createElement("span");
+        s.className = "l";
+        s.textContent = ch === " " ? "\u00A0" : ch;
+        nameLink.appendChild(s);
+        letters.push(s);
+      });
+    }
+    splitName();
+
+    var nameBox = null;
+    function measure() { nameBox = nameLink.getBoundingClientRect(); }
+    measure();
+    addEventListener("resize", measure, { passive: true });
+    addEventListener("scroll", measure, { passive: true });
+
+    var letterRaf = null, px = -999, py = -999;
+    function lean() {
+      letterRaf = null;
+      if (!nameBox) return;
+      var midY = nameBox.top + nameBox.height / 2;
+      letters.forEach(function (s) {
+        var b = s.getBoundingClientRect();
+        var mx = b.left + b.width / 2;
+        var dx = mx - px, dy = midY - py;
+        var d = Math.sqrt(dx * dx + dy * dy);
+        var reach = 150;
+        if (d < reach) {
+          var f = (1 - d / reach);
+          var k = f * f * 9;
+          s.style.setProperty("--dx", (dx / (d || 1) * k).toFixed(2) + "px");
+          s.style.setProperty("--dy", (dy / (d || 1) * k).toFixed(2) + "px");
+        } else {
+          s.style.setProperty("--dx", "0px");
+          s.style.setProperty("--dy", "0px");
+        }
+      });
+    }
+    addEventListener("pointermove", function (e) {
+      px = e.clientX; py = e.clientY;
+      if (!letterRaf) letterRaf = requestAnimationFrame(lean);
+    }, { passive: true });
+
+    // ---- tap the name: it scatters, then snaps back ----
+    nameLink.addEventListener("click", function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      letters.forEach(function (s, i) {
+        var a = Math.random() * Math.PI * 2;
+        var r = 14 + Math.random() * 22;
+        s.classList.remove("sp");
+        s.style.setProperty("--dx", (Math.cos(a) * r).toFixed(1) + "px");
+        s.style.setProperty("--dy", (Math.sin(a) * r).toFixed(1) + "px");
+        s.style.transitionDelay = (i * 8) + "ms";
+      });
+      setTimeout(function () {
+        letters.forEach(function (s) {
+          s.classList.add("sp");
+          s.style.transitionDelay = "0ms";
+          s.style.setProperty("--dx", "0px");
+          s.style.setProperty("--dy", "0px");
+        });
+      }, 220);
+    });
+
+    // ---- rows pull toward the finger ----
+    document.querySelectorAll(".row").forEach(function (row) {
+      var r = null;
+      row.addEventListener("pointermove", function (e) {
+        var b = row.getBoundingClientRect();
+        var nx = (e.clientX - b.left) / b.width - 0.5;
+        var ny = (e.clientY - b.top) / b.height - 0.5;
+        row.style.setProperty("--mx", ((nx + 0.5) * 100).toFixed(1) + "%");
+        row.style.setProperty("--tx", (nx * 5).toFixed(2) + "px");
+        row.style.setProperty("--ty", (ny * 3).toFixed(2) + "px");
+        row.style.setProperty("--ax", (nx * 9).toFixed(2) + "px");
+        row.style.setProperty("--ay", (ny * 9).toFixed(2) + "px");
+        if (!r) r = requestAnimationFrame(function () { r = null; });
+      }, { passive: true });
+      row.addEventListener("pointerleave", function () {
+        row.style.setProperty("--tx", "0px");
+        row.style.setProperty("--ty", "0px");
+        row.style.setProperty("--ax", "0px");
+        row.style.setProperty("--ay", "0px");
+      });
+    });
+
+    // ---- tap the alias: switch the light ----
+    document.querySelector(".alias").addEventListener("click", function () {
+      var root = document.documentElement;
+      var next = root.getAttribute("data-theme") === "light" ? "dark" : "light";
+      root.setAttribute("data-theme", next);
+      document.querySelector('meta[name="theme-color"]').setAttribute("content", next === "light" ? "#f2eee6" : "#08080a");
+    });
   }
 </script>
 </body>
